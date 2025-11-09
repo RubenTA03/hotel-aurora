@@ -1,0 +1,94 @@
+reserva.html
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Haga su reserva</title>
+    <style>
+      body { background: #fff; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial; line-height: 1.6; margin: 0; padding: 24px; }
+      h1 { margin-top: 0; }
+      form { max-width: 760px; }
+      fieldset { border: 1px solid #b6c2ff; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+      legend { padding: 0 6px; font-weight: 600; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .row-1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      label { display: block; margin-bottom: 6px; font-weight: 600; }
+      input[type="text"], input[type="date"], input[type="time"], select { width: 100%; padding: 8px 10px; border: 1px solid #c9cdd4; border-radius: 6px; }
+      .actions { display: flex; gap: 10px; }
+      button, input[type="submit"], input[type="reset"] { padding: 10px 14px; border: 1px solid #0a58ca; border-radius: 6px; background: #0d6efd; color: white; cursor: pointer; }
+      a { color: #0d6efd; }
+    </style>
+  </head>
+  <body>
+    <h1>Haga su reserva</h1>
+
+    <form action="procesareserva.php" method="get">
+      <fieldset>
+        <legend>Datos Personales</legend>
+        <div class="row">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" maxlength="100" required autofocus />
+          </div>
+          <div>
+            <label for="apellidos">Apellidos</label>
+            <input id="apellidos" name="apellidos" type="text" maxlength="100" required />
+          </div>
+        </div>
+        <div class="row-1">
+          <div>
+            <label for="dni">DNI</label>
+            <input id="dni" name="dni" type="text" maxlength="10" placeholder="DNI con letra" required />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Datos de su estancia</legend>
+        <div class="row-1">
+          <div>
+            <span style="display:block; font-weight:600; margin-bottom:6px">Tipo de habitación</span>
+            <label><input type="radio" name="habitacion" value="Individual" required /> Individual</label>
+            <label><input type="radio" name="habitacion" value="Doble" /> Doble</label>
+            <label><input type="radio" name="habitacion" value="Triple" /> Triple</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="personas">Número de personas</label>
+            <select id="personas" name="personas">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="llego">Llevo mascotas</label>
+            <input id="llego" name="mascotas" type="checkbox" value="si" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="fecha_llegada">Fecha de llegada</label>
+            <input id="fecha_llegada" name="fecha_llegada" type="date" />
+          </div>
+          <div>
+            <label for="hora_llegada">Hora de llegada</label>
+            <input id="hora_llegada" name="hora_llegada" type="time" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <input type="submit" value="Enviar" />
+        <input type="reset" value="Reiniciar" />
+      </div>
+
+      <p style="margin-top:14px"><a href="index.html">Volver</a></p>
+    </form>
+  </body>
+</html>
